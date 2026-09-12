@@ -43,5 +43,8 @@
     "classicOnly": false,
     "classic": false,
     "titans": true,
-    "conflicts": {}
+    "conflicts": {},
+	"dependencies": [
+		"com.pa.nikmx.rating"
+	]
 }
