@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
     "display_name": "Gil-E",
-    "description": "!LOC:Sniper- Long-range. High damage. Slow rate of fire. Intercepts missiles. Attacks land, air and sea targets.",
+    "description": "!LOC:Sniper - Long range. High damage. Slow rate of fire. Intercepts missiles. Attacks land, air and sea targets.",
     "max_health": 150,
     "build_metal_cost": 800,
     "attachable": {
@@ -26,7 +26,8 @@
         "UNITTYPE_Land",
         "UNITTYPE_Artillery",
         "UNITTYPE_Advanced",
-        "UNITTYPE_FactoryBuild"
+        "UNITTYPE_FactoryBuild",
+        "UNITTYPE_TacticalDefense"
     ],
     "guard_layer": "WL_AnySurface",
     "navigation": {
@@ -51,12 +52,6 @@
                     "channel": "sight",
                     "shape": "capsule",
                     "radius": 200
-                },
-                {
-                    "layer": "underwater",
-                    "channel": "sight",
-                    "shape": "capsule",
-                    "radius": 200
                 }
             ]
         }
@@ -73,7 +68,7 @@
         "animtree": "/pa/anim/anim_trees/bot_sniper_anim_tree.json",
         "walk_speed": 12
     },
-    "nearby_target_tick_update_interval": 15,
+    "nearby_target_tick_update_interval": 2,
     "tools": [
         {
             "spec_id": "/pa/units/land/bot_sniper/bot_sniper_tool_weapon.json",

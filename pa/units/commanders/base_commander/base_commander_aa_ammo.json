@@ -7,7 +7,7 @@
     "turn_rate": 360,
     "damage": 200,
     "splash_damage": 10,
-    "splash_radius": 3,
+    "splash_radius": 1.5,
     "full_damage_splash_radius": 0.75,
     "initial_velocity": 150.0,
     "max_velocity": 150.0,

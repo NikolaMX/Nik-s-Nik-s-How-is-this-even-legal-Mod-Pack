@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
     "display_name": "Stitch",
-    "description": "!LOC:Combat Fabricator - Repairs damaged units. Can build and detect mines. Can build teleporters. Can't help build other structures.",
+    "description": "!LOC:Combat Fabricator - Repairs damaged units. Can build and detect mines. Can build teleporters. Can't help build other structures.  Captures enemies and neutrals.",
     "max_health": 50,
     "build_metal_cost": 250,
     "attachable": {
@@ -18,12 +18,13 @@
             ]
         }
     },
-    "buildable_types": "CombatFabBuild",
+    "buildable_types": "CombatFabBuild & Custom58",
     "unit_types": [
         "UNITTYPE_Custom58",
         "UNITTYPE_Construction",
         "UNITTYPE_Bot",
         "UNITTYPE_Mobile",
+        "UNITTYPE_Offense",
         "UNITTYPE_Land",
         "UNITTYPE_Basic",
         "UNITTYPE_FactoryBuild",
@@ -36,7 +37,8 @@
         "ORDER_Reclaim",
         "ORDER_Repair",
         "ORDER_Assist",
-        "ORDER_Use"
+        "ORDER_Use",
+        "ORDER_Capture"
     ],
     "transportable": {
         "size": 1
@@ -92,6 +94,13 @@
         {
             "spec_id": "/pa/units/land/fabrication_bot_combat/fabrication_bot_combat_build_arm.json",
             "aim_bone": "bone_root"
+        },
+        {
+            "spec_id": "/pa/units/land/fabrication_bot_combat/fabrication_bot_combat_tool_capture.json",
+            "fire_event": "Fired3",
+            "aim_bone": "bone_turret",
+            "record_index": 0,
+            "show_range": true
         }
     ],
     "events": {
@@ -101,6 +110,11 @@
         "died": {
             "audio_cue": "/SE/Death/Bot",
             "effect_scale": 1.3
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.48,
+            "effect_attached": true
         }
     },
     "audio": {
@@ -126,6 +140,21 @@
         {
             "type": "build",
             "filename": "/pa/effects/specs/fab_combat_spray.pfx",
+            "bone": "socket_muzzle",
+            "offset": [
+                0,
+                0,
+                0
+            ],
+            "orientation": [
+                0,
+                0,
+                0
+            ]
+        },
+        {
+            "type": "capture",
+            "filename": "/pa/effects/specs/capture_spray.pfx",
             "bone": "socket_muzzle",
             "offset": [
                 0,

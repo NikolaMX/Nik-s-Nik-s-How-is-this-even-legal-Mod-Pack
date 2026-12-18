@@ -18,10 +18,10 @@
     "base_spec": "/pa/units/air/base_flyer/base_flyer.json",
     "build_metal_cost": 30000,
     "death_weapon": {
-        "ground_ammo_spec": "/pa/units/air/titan_air/titan_air_ammo_death.json"
+        "impact_ammo_spec": "/pa/units/air/titan_air/titan_air_ammo_death.json"
     },
-    "description": "!LOC:Lightning Titan- Heavy damage over a wide area. Attacks any targets except orbital.",
-    "display_name": "!LOC:Zeus",
+    "description": "!LOC:Lightning Titan - Heavy damage over a wide area. Attacks any targets except orbital.",
+    "display_name": "Zeus",
     "events": {
         "build_complete": {
             "audio_cue": "/SE/Build_Complete/Titan_Complete"
@@ -34,6 +34,11 @@
         "fired": {
             "audio_cue": "/SE/Weapons/air/titan_air_fire",
             "effect_spec": "/pa/units/air/titan_air/titan_air_muzzle_flash.pfx socket_muzzle_center"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 5.0,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -128,7 +133,9 @@
     ],
     "unit_types": [
         "UNITTYPE_Custom58",
+        "UNITTYPE_Bomber",
         "UNITTYPE_Mobile",
+        "UNITTYPE_Offense",
         "UNITTYPE_Air",
         "UNITTYPE_Advanced",
         "UNITTYPE_Titan",

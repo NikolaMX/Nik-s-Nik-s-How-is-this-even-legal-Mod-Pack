@@ -29,10 +29,11 @@
         "ORDER_Patrol",
         "ORDER_Assist",
         "ORDER_Load",
-        "ORDER_Unload"
+        "ORDER_Unload",
+        "ORDER_Attack"
     ],
-    "description": "!LOC:Air Transport- Load a land unit for rapid long distance travel.",
-    "display_name": "!LOC:Pelican",
+    "description": "!LOC:Air Transport - Load a land unit to transport for snipes or expansions.",
+    "display_name": "Pelican",
     "events": {
         "build_complete": {
             "audio_cue": "/SE/Build_Complete/air"
@@ -42,6 +43,11 @@
         },
         "child_detached": {
             "audio_cue": "/SE/Movement/air/transport_unload"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 1.35,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -86,7 +92,7 @@
             "type": "moving_forward"
         }
     ],
-    "max_health": 150,
+    "max_health": 120,
     "mesh_bounds": [
         13.5,
         13.5,
@@ -105,6 +111,8 @@
         "group_preference": "back",
         "hover_time": -1.0,
         "move_speed": 70,
+        "circle_min_time": 1.0,
+        "circle_max_time": 2.0,
         "turn_speed": 180,
         "type": "air",
         "vertical_speed": 100
@@ -128,11 +136,24 @@
     "selection_icon": {
         "diameter": 20.0
     },
+    "tools": [
+        {
+            "spec_id": "/pa/units/air/transport/transport_tool_dummy_weapon.json",
+            "aim_bone": "bone_root",
+            "muzzle_bone": "bone_root",
+            "show_range": true
+        }
+    ],
     "transporter": {
         "capacity": 1,
         "transportable_attach_offset": "head",
         "transportable_unit_types": "Mobile & Land - Commander",
-        "transporter_attach_bone": "bone_payload"
+        "transporter_attach_bone": "bone_payload",
+        "fire_while_loaded": {
+            "enabled": true,
+            "unit_types": "Bot & Basic & (Amphibious | AirDefense | Construction - Fabber)"
+        },
+        "load_range": 20
     },
     "unit_types": [
         "UNITTYPE_Custom58",
@@ -145,7 +166,7 @@
     ],
     "usable": true,
     "useable": {
-        "range": 10,
+        "range": 4084,
         "type": "transport"
     }
 }

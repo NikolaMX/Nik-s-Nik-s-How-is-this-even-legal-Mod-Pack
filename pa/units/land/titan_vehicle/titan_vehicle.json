@@ -1,13 +1,13 @@
 {
     "base_spec": "/pa/units/land/base_vehicle/base_vehicle.json",
     "display_name": "Ares",
-    "description": "!LOC:Rolling Fortress- Near invincible. Long-range. Heavy damage. Hover. Attacks land and sea targets.",
+    "description": "!LOC:Rolling Fortress - Near invincible. Long range. Heavy damage. Hover. Attacks land and sea targets.",
     "max_health": 50000,
     "build_metal_cost": 30000,
     "armor_type": "AT_Hover",
     "atrophy_rate": 200.0,
     "atrophy_cool_down": 15.0,
-    "wreckage_health_frac": 0.7,
+    "wreckage_health_frac": 1.0,
     "has_death_effects": true,
     "attachable": {
         "offsets": {
@@ -33,7 +33,8 @@
         "UNITTYPE_Titan",
         "UNITTYPE_Hover",
         "UNITTYPE_Important",
-        "UNITTYPE_FabOrbBuild"
+        "UNITTYPE_FabOrbBuild",
+        "UNITTYPE_Artillery"
     ],
     "command_caps": [
         "ORDER_Move",
@@ -198,6 +199,11 @@
             "audio_cue": "",
             "effect_spec": "",
             "effect_scale": 1.0
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 4.0,
+            "effect_attached": true
         }
     },
     "audio": {

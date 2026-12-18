@@ -15,8 +15,9 @@
     },
     "base_spec": "/pa/units/air/base_flyer/base_flyer.json",
     "build_metal_cost": 3200,
-    "description": "!LOC:Tactical Bomber- Long range. High damage tactical missiles. Attacks land and sea targets.",
-    "display_name": "!LOC:Hornet",
+    "attack_range_frac": 1.05,
+    "description": "!LOC:Tactical Bomber - Long range. High damage tactical missiles. Attacks land and sea targets.",
+    "display_name": "Hornet",
     "events": {
         "build_complete": {
             "audio_cue": "/SE/Build_Complete/air"
@@ -28,6 +29,11 @@
         },
         "fired": {
             "audio_cue": "/SE/Weapons/air/bomber_T2_fire"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 2.3,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -55,7 +61,7 @@
     "navigation": {
         "acceleration": 40,
         "aggressive_behavior": "circle",
-        "aggressive_distance": 180.0,
+        "aggressive_distance": 250.0,
         "aggressive_height": 100.0,
         "bank_factor": 1,
         "brake": 40,
@@ -107,11 +113,12 @@
     ],
     "unit_types": [
         "UNITTYPE_Custom58",
-        "UNITTYPE_Scout",
+        "UNITTYPE_Bomber",
         "UNITTYPE_Mobile",
+        "UNITTYPE_Offense",
         "UNITTYPE_Air",
+        "UNITTYPE_Tactical",
         "UNITTYPE_Advanced",
-        "UNITTYPE_FactoryBuild",
-        "UNITTYPE_Offense"
+        "UNITTYPE_FactoryBuild"
     ]
 }

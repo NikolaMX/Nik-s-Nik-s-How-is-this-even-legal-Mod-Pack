@@ -1,6 +1,6 @@
 {
     "base_spec": "/pa/ammo/base_artillery/base_artillery.json",
-    "damage": 300,
+    "damage": 400,
     "splash_damage": 300,
     "splash_radius": 15,
     "full_damage_splash_radius": 1,

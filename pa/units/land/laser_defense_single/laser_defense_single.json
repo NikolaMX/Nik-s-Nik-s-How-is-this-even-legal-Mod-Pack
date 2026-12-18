@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/land/base_structure/base_structure.json",
     "display_name": "!LOC:Single Laser Defense Tower",
-    "description": "!LOC:Basic turret- Equipped with direct fire anti-land, and anti-ship defenses.",
+    "description": "!LOC:Basic Turret - Equipped with direct fire anti-land, and anti-ship defenses.",
     "max_health": 400,
     "build_metal_cost": 225,
     "atrophy_rate": 5.0,
@@ -73,6 +73,11 @@
         "died": {
             "audio_cue": "/SE/Death/structure_small",
             "effect_scale": 0.55
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx_structure.pfx",
+            "effect_scale": 0.4,
+            "effect_attached": true
         }
     },
     "selection_icon": {

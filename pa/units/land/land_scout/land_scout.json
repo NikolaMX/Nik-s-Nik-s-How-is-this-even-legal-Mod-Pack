@@ -1,7 +1,7 @@
 {
 	"base_spec": "/pa/units/land/base_vehicle/base_vehicle.json",
-	"display_name": "!LOC:Skitter",
-	"description": "!LOC: Scout- Fast. Can see far away. Detects mines. Does not attack.",
+	"display_name": "Skitter",
+	"description": "!LOC:Scout - Fast. Can see far away and detects mines. Does not attack.",
 	"max_health": 10,
 	"build_metal_cost": 75,
 	"attachable": {
@@ -10,8 +10,16 @@
 			"head": [0, -0.2, 1.6]
 		}
 	},
-	"command_caps": ["ORDER_Move", "ORDER_Patrol", "ORDER_Assist", "ORDER_Use"],
-	"unit_types": ["UNITTYPE_Custom58", "UNITTYPE_Tank", "UNITTYPE_Scout", "UNITTYPE_Offense", "UNITTYPE_Mobile", "UNITTYPE_Land", "UNITTYPE_Basic", "UNITTYPE_FactoryBuild", "UNITTYPE_CannonBuildable"],
+	"command_caps": ["ORDER_Move", "ORDER_Patrol", "ORDER_Assist", "ORDER_Use", "ORDER_Attack"],
+	"unit_types": ["UNITTYPE_Custom58", "UNITTYPE_Offense", "UNITTYPE_Tank", "UNITTYPE_Vehicle", "UNITTYPE_Scout", "UNITTYPE_Mobile", "UNITTYPE_Land", "UNITTYPE_Basic", "UNITTYPE_FactoryBuild", "UNITTYPE_CannonBuildable"],
+	"guard_layer": "WL_AnySurface",
+	"guard_radius": 0,
+	"tools": [{
+		"spec_id": "/pa/units/land/land_scout/land_scout_tool_dummy_weapon.json",
+		"aim_bone": "bone_root",
+		"muzzle_bone": "bone_root",
+		"show_range": false
+	}],
 	"transportable": {
 		"size": 1
 	},
@@ -64,6 +72,11 @@
 		"died": {
 			"audio_cue": "/SE/Death/Veh_small",
 			"effect_scale": 1.0
+		},
+		"captured": {
+			"effect_spec": "/pa/effects/specs/capture_fx.pfx",
+			"effect_scale": 0.45,
+			"effect_attached": true
 		}
 	},
 	"audio": {

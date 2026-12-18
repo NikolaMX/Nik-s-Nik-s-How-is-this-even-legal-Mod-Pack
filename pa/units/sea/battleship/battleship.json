@@ -1,13 +1,13 @@
 {
     "base_spec": "/pa/units/sea/base_ship/base_ship.json",
-    "display_name": "!LOC:Leviathan",
-    "description": "!LOC:Battleship- Long range advanced anti-ship, and anti-land guns.",
+    "display_name": "Leviathan",
+    "description": "!LOC:Battleship - Long range advanced anti-ship, and anti-land guns.",
     "max_health": 6000,
     "build_metal_cost": 4800,
     "spawn_layers": "WL_WaterSurface",
     "mesh_bounds": [
-        9,
-        40,
+        10,
+        45,
         12
     ],
     "unit_types": [
@@ -135,6 +135,11 @@
             "audio_cue": "/SE/Weapons/sea/T2_battleship_fire",
             "effect_spec": "/pa/units/sea/battleship/battleship_muzzle_flash.pfx socket_muzzle10 /pa/units/sea/battleship/battleship_muzzle_flash.pfx socket_muzzle11 /pa/units/sea/battleship/battleship_muzzle_flash.pfx socket_muzzle12",
             "effect_scale": 0.5
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx_naval.pfx",
+            "effect_scale": 1.5,
+            "effect_attached": true
         }
     },
     "audio": {

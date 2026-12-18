@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
     "display_name": "Dox",
-    "description": "!LOC:Basic Infantry- Fast, adaptable, expendable. Amphibious. Attacks land, air and sea targets.",
+    "description": "!LOC:Basic Infantry - Fast, adaptable, expendable. Amphibious. Attacks surface targets when on land.",
     "max_health": 40,
     "build_metal_cost": 45,
     "attachable": {
@@ -26,7 +26,8 @@
         "UNITTYPE_Land",
         "UNITTYPE_Basic",
         "UNITTYPE_FactoryBuild",
-        "UNITTYPE_CannonBuildable"
+        "UNITTYPE_CannonBuildable",
+        "UNITTYPE_Amphibious"
     ],
     "transportable": {
         "size": 1
@@ -90,6 +91,11 @@
         "fired": {
             "audio_cue": "/SE/Weapons/bot/assault_fire",
             "effect_spec": "/pa/units/land/assault_bot/assault_bot_muzzle_flash.pfx socket_rightMuzzle /pa/units/land/assault_bot/assault_bot_muzzle_flash.pfx socket_leftMuzzle"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.4,
+            "effect_attached": true
         }
     },
     "audio": {

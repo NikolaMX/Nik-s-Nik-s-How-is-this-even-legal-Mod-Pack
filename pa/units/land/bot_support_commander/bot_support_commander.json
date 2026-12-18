@@ -35,7 +35,7 @@
     },
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
     "build_metal_cost": 6000,
-    "buildable_types": "Land & Structure & Advanced - Factory| Factory & Advanced & Bot & Land | FabAdvBuild | FabBuild | Titan & Bot",
+    "buildable_types": "(Land & Structure & Advanced - Factory| Factory & Advanced & Bot & Land | FabAdvBuild | FabBuild | Titan & Bot) & Custom58",
     "command_caps": [
         "ORDER_Move",
         "ORDER_Patrol",
@@ -44,10 +44,11 @@
         "ORDER_Reclaim",
         "ORDER_Repair",
         "ORDER_Assist",
-        "ORDER_Use"
+        "ORDER_Use",
+        "ORDER_Capture"
     ],
-    "description": "!LOC:Proxy Commander -- Builds advanced structures. Durable. High damage. Attacks everything but orbital.",
-    "display_name": "!LOC:Colonel",
+    "description": "!LOC:Proxy Commander - Builds advanced structures. Amphibious. Durable. High damage. Attacks everything but orbital. Captures enemies and neutrals.",
+    "display_name": "Colonel",
     "events": {
         "died": {
             "audio_cue": "/SE/Death/Bot",
@@ -57,6 +58,11 @@
         "fired": {
             "audio_cue": "/SE/Weapons/bot/sub_commander_gun_fire_laser",
             "effect_spec": "/pa/effects/specs/default_muzzle_flash.pfx socket_rightMuzzle"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 1.44,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -64,6 +70,11 @@
             "bone": "socket_leftMuzzle",
             "filename": "/pa/effects/specs/fab_spray.pfx",
             "type": "build"
+        },
+        {
+            "type": "capture",
+            "filename": "/pa/effects/specs/capture_spray.pfx",
+            "bone": "socket_rightMuzzle"
         }
     ],
     "max_health": 8000,
@@ -88,7 +99,7 @@
         "acceleration": 120,
         "brake": 120,
         "move_speed": 12,
-        "turn_in_place": false,
+        "turn_in_place": true,
         "turn_speed": 180,
         "type": "amphibious"
     },
@@ -130,6 +141,12 @@
             "muzzle_bone": "socket_rightMuzzle",
             "primary_weapon": true,
             "spec_id": "/pa/units/land/bot_support_commander/bot_support_commander_tool_weapon.json"
+        },
+        {
+            "spec_id": "/pa/units/land/bot_support_commander/bot_support_commander_tool_capture.json",
+            "fire_event": "Fired3",
+            "aim_bone": "bone_turret",
+            "show_range": true
         }
     ],
     "transportable": {
@@ -138,12 +155,14 @@
     "unit_types": [
         "UNITTYPE_Custom58",
         "UNITTYPE_Bot",
+        "UNITTYPE_Fabber",
         "UNITTYPE_Construction",
         "UNITTYPE_SupportCommander",
         "UNITTYPE_Mobile",
         "UNITTYPE_Land",
         "UNITTYPE_Advanced",
-        "UNITTYPE_FactoryBuild"
+        "UNITTYPE_FactoryBuild",
+        "UNITTYPE_Amphibious"
     ],
     "wreckage_health_frac": 0.5
 }

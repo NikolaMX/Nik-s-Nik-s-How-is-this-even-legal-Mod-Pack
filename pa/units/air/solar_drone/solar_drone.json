@@ -1,9 +1,9 @@
 {
     "base_spec": "/pa/units/air/base_flyer/base_flyer.json",
     "display_name": "Icarus",
-    "description": "!LOC:Solar Drone - Produces energy. Mobile but slow. Weak. Attacks land, air, and sea targets.",
-    "max_health": 40,
-    "build_metal_cost": 125,
+    "description": "!LOC:Solar Drone - Produces energy. Mobile but slow. Can hit up to 3 targets with a chaining lightning. Attacks only Air targets.",
+    "max_health": 50,
+    "build_metal_cost": 175,
     "usable": true,
     "attachable": {
         "offsets": {
@@ -19,13 +19,14 @@
     },
     "unit_types": [
         "UNITTYPE_Custom58",
+        "UNITTYPE_Offense",
         "UNITTYPE_Air",
+        "UNITTYPE_Fighter",
         "UNITTYPE_EnergyProduction",
         "UNITTYPE_Mobile",
         "UNITTYPE_Basic",
         "UNITTYPE_FactoryBuild",
-        "UNITTYPE_Economy",
-        "UNITTYPE_Offense"
+        "UNITTYPE_Economy"
     ],
     "events": {
         "build_complete": {
@@ -38,6 +39,11 @@
         "died": {
             "audio_cue": "/SE/Death/Air",
             "effect_scale": 0.8
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 1.47,
+            "effect_attached": true
         }
     },
     "audio": {
@@ -57,15 +63,16 @@
         "type": "air",
         "acceleration": 30,
         "brake": 30,
-        "move_speed": 50,
+        "move_speed": 45,
         "turn_speed": 90,
         "vertical_speed": 40,
-        "aggressive_distance": 70.0,
+        "aggressive_distance": 90.0,
         "aggressive_behavior": "circle",
         "circle_min_time": 2.0,
         "circle_max_time": 4.0,
         "hover_time": -1.0
     },
+    "maintain_priority_target": false,
     "physics": {
         "radius": 5,
         "gravity_scalar": 0.001

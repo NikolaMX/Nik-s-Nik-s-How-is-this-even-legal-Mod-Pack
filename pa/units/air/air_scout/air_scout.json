@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/air/base_flyer/base_flyer.json",
-    "display_name": "!LOC:Firefly",
-    "description": "!LOC: Scout- Fast. Can see far away. Does not attack.",
+    "display_name": "Firefly",
+    "description": "!LOC:Scout - Fast. Can see far away. Does not attack.",
     "max_health": 85,
     "build_metal_cost": 100,
     "unit_types": [
@@ -66,6 +66,11 @@
             "audio_cue": "/SE/Death/Air",
             "effect_spec": "/pa/units/air/base_flyer/base_flyer_death.pfx",
             "effect_scale": 0.5
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.97,
+            "effect_attached": true
         }
     },
     "audio": {

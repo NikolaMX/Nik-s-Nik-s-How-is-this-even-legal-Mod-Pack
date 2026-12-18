@@ -2,7 +2,7 @@
     "base_spec": "/pa/units/air/base_flyer/base_flyer.json",
     "unit_name": "Fabrication Aircraft",
     "display_name": "!LOC:Fabrication Aircraft",
-    "description": "!LOC:Basic Fabricator - Build basic structures.",
+    "description": "!LOC:Basic Fabricator - Build basic structures. Weaker than other fabricators. Half build rate when assisting factories.",
     "max_health": 100,
     "build_metal_cost": 225,
     "attachable": {
@@ -19,7 +19,7 @@
             ]
         }
     },
-    "buildable_types": "Land & Structure & Basic | Factory & Basic | Factory & Advanced & Air | FabBuild",
+    "buildable_types": "(Land & Structure & Basic | Factory & Basic | Factory & Advanced & Air | FabBuild) & Custom58",
     "unit_types": [
         "UNITTYPE_Custom58",
         "UNITTYPE_Air",
@@ -44,9 +44,9 @@
     "guard_layer": "WL_LandHorizontal",
     "navigation": {
         "type": "air",
-        "acceleration": 35,
-        "brake": 35,
-        "move_speed": 35,
+        "acceleration": 30,
+        "brake": 30,
+        "move_speed": 30,
         "turn_speed": 180,
         "circle_min_time": 1,
         "circle_max_time": 3,
@@ -95,6 +95,11 @@
             "audio_cue": "/SE/Death/Air",
             "effect_spec": "/pa/units/air/base_flyer/base_flyer_death.pfx",
             "effect_scale": 0.5
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.98,
+            "effect_attached": true
         }
     },
     "audio": {

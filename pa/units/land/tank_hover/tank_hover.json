@@ -1,8 +1,8 @@
 {
     "base_spec": "/pa/units/land/base_vehicle/base_vehicle.json",
-    "display_name": "!LOC:Drifter",
-    "description": "!LOC:Hover Tank- Fast. Can cross water and lava. Attacks land and sea targets.",
-    "max_health": 220,
+    "display_name": "Drifter",
+    "description": "!LOC:Hover Tank - Fast. Can cross water and lava. Attacks land and sea targets.",
+    "max_health": 250,
     "build_metal_cost": 210,
     "armor_type": "AT_Hover",
     "attachable": {
@@ -33,13 +33,13 @@
     "transportable": {
         "size": 1
     },
-    "guard_layer": "WL_LandHorizontal",
+    "guard_layer": "WL_AnySurface",
     "navigation": {
         "type": "hover",
         "acceleration": 140,
         "brake": 140,
         "move_speed": 14,
-        "turn_speed": 60
+        "turn_speed": 90
     },
     "physics": {
         "radius": 3,
@@ -81,6 +81,11 @@
         },
         "died": {
             "audio_cue": "/SE/Death/Veh"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.64,
+            "effect_attached": true
         }
     },
     "fx_offsets": [

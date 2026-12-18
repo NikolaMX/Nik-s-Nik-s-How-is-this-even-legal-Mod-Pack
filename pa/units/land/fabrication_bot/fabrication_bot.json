@@ -2,8 +2,8 @@
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
     "unit_name": "Fabrication Bot",
     "display_name": "!LOC:Fabrication Bot",
-    "description": "!LOC:Basic Fabricator - Build basic structures.",
-    "max_health": 50,
+    "description": "!LOC:Basic Fabricator - Build basic structures. Half build rate when assisting factories.",
+    "max_health": 75,
     "build_metal_cost": 150,
     "attachable": {
         "offsets": {
@@ -19,7 +19,7 @@
             ]
         }
     },
-    "buildable_types": "Land & Structure & Basic | Factory & Basic | Factory & Advanced & Bot & Land | FabBuild",
+    "buildable_types": "(Land & Structure & Basic | Factory & Basic | Factory & Advanced & Bot & Land | FabBuild) & Custom58",
     "unit_types": [
         "UNITTYPE_Custom58",
         "UNITTYPE_Fabber",
@@ -100,6 +100,11 @@
             "audio_cue": "/SE/Death/Bot",
             "effect_spec": "/pa/units/land/fabrication_bot/fabrication_bot_death.pfx",
             "effect_scale": 0.8
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.4,
+            "effect_attached": true
         }
     },
     "audio": {

@@ -1,7 +1,7 @@
 {
     "base_spec": "/pa/units/land/base_bot/base_bot.json",
-    "display_name": "!LOC:Slammer",
-    "description": "!LOC:Assault Bot- Well-armored. High damage guns and torpedoes. Amphibious. Attacks land and sea.",
+    "display_name": "Slammer",
+    "description": "!LOC:Assault Bot - Armoured with high damage guns and torpedoes. Amphibious. Attacks land and sea.",
     "max_health": 360,
     "build_metal_cost": 500,
     "attachable": {
@@ -20,13 +20,15 @@
     },
     "unit_types": [
         "UNITTYPE_Custom58",
+        "UNITTYPE_Sub",
         "UNITTYPE_Bot",
         "UNITTYPE_Mobile",
         "UNITTYPE_Offense",
         "UNITTYPE_Land",
         "UNITTYPE_Advanced",
         "UNITTYPE_FactoryBuild",
-        "UNITTYPE_CannonBuildable"
+        "UNITTYPE_CannonBuildable",
+        "UNITTYPE_Amphibious"
     ],
     "transportable": {
         "size": 1
@@ -103,6 +105,11 @@
             "audio_cue": "/SE/Death/Bot",
             "effect_spec": "/pa/effects/specs/default_explosion_bot_t2.pfx",
             "effect_scale": 1.0
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 0.9,
+            "effect_attached": true
         }
     },
     "audio": {

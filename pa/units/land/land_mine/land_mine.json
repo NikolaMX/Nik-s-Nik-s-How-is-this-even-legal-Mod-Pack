@@ -60,15 +60,20 @@
       0
     ]
   ],
-  "area_build_separation": 3.0,
+  "area_build_separation": 1.0,
+  "area_max_radius": 150.0,
   "area_build_type": "Sphere",
   "alt_area_build_type":"Sphere",
-  "alt_area_build_separation":10.0,
+  "alt_area_build_separation":1.0,
   "alt_area_max_radius":150.0,
   "alt_area_build_pattern":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
   "build_metal_cost": 20,
-  "description": "!LOC:Land mine- Detonates when enemy units are in proximity.",
+  "capture_decay_rate": 0.05,
+  "capture_decay_delay": 1.0,
+  "energy_efficiency_requirement": 0.9,
+  "description": "!LOC:Land Mine - Detonates when enemy units are in proximity.",
   "display_name": "!LOC:Land Mine",
+  "unit_name": "Land Mine",
   "events": {
     "build_complete": {
       "audio_cue": "/SE/Build_Complete/barrier"
@@ -76,6 +81,11 @@
     "died": {
       "audio_cue": "/SE/Death/barrier",
       "effect_spec": "/pa/units/land/bot_bomb/bot_bomb_ammo_explosion.pfx"
+    },
+    "captured": {
+      "effect_spec": "/pa/effects/specs/capture_fx_structure.pfx",
+      "effect_scale": 0.4,
+      "effect_attached": true
     }
   },
   "max_health": 5,
@@ -114,13 +124,13 @@
     "observer": {
       "items": [
         {
-          "channel": "radar",
+          "channel": "sight",
           "layer": "surface_and_air",
           "radius": 2,
           "shape": "sphere"
         },
         {
-          "channel": "radar",
+          "channel": "sight",
           "layer": "underwater",
           "radius": 2,
           "shape": "sphere"

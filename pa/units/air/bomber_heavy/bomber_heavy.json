@@ -18,8 +18,8 @@
     "death_weapon": {
         "air_ammo_spec": "/pa/ammo/air_pbaoe/air_pbaoe.json"
     },
-    "description": "!LOC:Siege Bomber- Durable. Slow. Devastating damage. Attacks land and sea targets.",
-    "display_name": "!LOC:Wyrm",
+    "description": "!LOC:Siege Bomber - Durable. Slow. Devastating damage. Attacks land and sea targets.",
+    "display_name": "Wyrm",
     "events": {
         "build_complete": {
             "audio_cue": "/SE/Build_Complete/air"
@@ -31,6 +31,11 @@
         },
         "fired": {
             "audio_cue": "/SE/Weapons/air/bomber_siege_fire"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 2.21,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -125,7 +130,7 @@
             "type": "idle"
         }
     ],
-    "guard_layer": "WL_AnySurface",
+    "guard_layer": "WL_AnyLayer",
     "guard_radius": 120,
     "headlights": [
         {
@@ -217,6 +222,7 @@
         }
     ],
     "max_health": 3000,
+    "maintain_priority_target": false,
     "mesh_bounds": [
         14,
         7.5,
@@ -283,11 +289,12 @@
     ],
     "unit_types": [
         "UNITTYPE_Custom58",
-        "UNITTYPE_Scout",
+        "UNITTYPE_Bomber",
         "UNITTYPE_Mobile",
+        "UNITTYPE_Offense",
         "UNITTYPE_Air",
         "UNITTYPE_Advanced",
         "UNITTYPE_FactoryBuild",
-        "UNITTYPE_Offense"
+        "UNITTYPE_Heavy"
     ]
 }

@@ -4,8 +4,11 @@
     "si_name": "commander",
     "strategic_icon_priority": 0,
     "max_health": 12500,
+    "capture_decay_rate": 0.05,
+    "capture_decay_delay": 1.0,
     "build_metal_cost": 25000,
-    "buildable_types": "CmdBuild",
+    "wreckage_health_frac": 1.0,
+    "buildable_types": "CmdBuild & Custom58",
     "show_in_orbital_layer": true,
     "armor_type": "AT_Commander",
     "attachable": {
@@ -37,6 +40,7 @@
         "UNITTYPE_Mobile",
         "UNITTYPE_Offense",
         "UNITTYPE_Land",
+        "UNITTYPE_Amphibious",
         "UNITTYPE_NoBuild",
         "UNITTYPE_Fabber"
     ],
@@ -49,7 +53,8 @@
         "ORDER_Repair",
         "ORDER_Assist",
         "ORDER_Use",
-        "ORDER_FireSecondaryWeapon"
+        "ORDER_FireSecondaryWeapon",
+        "ORDER_Capture"
     ],
     "transportable": {
         "size": 1
@@ -60,7 +65,7 @@
         "brake": -1,
         "move_speed": 8,
         "turn_speed": 180,
-        "turn_in_place": false,
+        "turn_in_place": true,
         "park_stamp": {
             "shape": "sphere",
             "cost": 20,
@@ -76,13 +81,18 @@
                 {
                     "move_type": "hover",
                     "stamp_type": "simple"
+                },
+                {
+                    "move_type": "water-hover",
+                    "stamp_type": "simple"
                 }
             ]
         }
     },
     "physics": {
         "radius": 9,
-        "sync_radius_to_extents": true
+        "sync_radius_to_extents": true,
+        "air_friction": 1
     },
     "recon": {
         "observer": {
@@ -124,14 +134,15 @@
             "spec_id": "/pa/tools/uber_cannon/uber_cannon.json",
             "aim_bone": "bone_turret",
             "muzzle_bone": "socket_rightMuzzle",
-            "secondary_weapon": true
+            "secondary_weapon": true,
+            "show_range": false
         },
         {
             "spec_id": "/pa/units/commanders/base_commander/base_commander_tool_aa_weapon.json",
             "aim_bone": "bone_turret",
             "muzzle_bone": "socket_rightMuzzle",
             "primary_weapon": false,
-            "show_range": false
+            "show_range": true
         },
         {
             "spec_id": "/pa/units/commanders/base_commander/base_commander_tool_torpedo_weapon.json",
@@ -139,6 +150,12 @@
             "muzzle_bone": "socket_rightMuzzle",
             "primary_weapon": false,
             "show_range": false
+        },
+        {
+            "spec_id": "/pa/units/commanders/base_commander/base_commander_tool_capture.json",
+            "fire_event": "Fired3",
+            "aim_bone": "bone_turret",
+            "show_range": true
         }
     ],
     "death_weapon": {
@@ -153,6 +170,11 @@
         "teleported": {
             "audio_cue": "/SE/Death/Veh",
             "effect_spec": "/pa/effects/specs/default_explosion.pfx"
+        },
+        "captured": {
+            "effect_spec": "/pa/effects/specs/capture_fx.pfx",
+            "effect_scale": 1.0,
+            "effect_attached": true
         }
     },
     "fx_offsets": [
@@ -160,6 +182,11 @@
             "type": "build",
             "filename": "/pa/effects/specs/fab_spray.pfx",
             "bone": "socket_leftMuzzle"
+        },
+        {
+            "type": "capture",
+            "filename": "/pa/effects/specs/capture_spray.pfx",
+            "bone": "socket_rightMuzzle"
         }
     ],
     "audio": {
